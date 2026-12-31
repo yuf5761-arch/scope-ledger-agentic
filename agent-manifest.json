@@ -1,0 +1,90 @@
+{
+  "brand": "ScopeLedger — Open Agentic Deal & Clause Desk",
+  "networks": [
+    {
+      "name": "scope_ledger",
+      "front_man": "deal_desk_assistant",
+      "hocon": "./scope_ledger.network.json",
+      "description": "Audit freelance contracts and client briefs for payment, IP, and scope-creep traps, calculate risk-adjusted milestone schedules, manage negotiation checklists, and verify external agentic sites via peer networks.",
+      "tags": [
+        "agentified-website",
+        "freelance",
+        "contract-audit",
+        "peer-interoperable"
+      ],
+      "sample_queries": [
+        "Audit the current client brief for payment and IP red flags, and summarize the risk score.",
+        "Calculate a high-risk milestone payment schedule for a $6,000 USD, 4-week build.",
+        "Load the Chinese interactive agent prototype brief and list every red flag found.",
+        "Add a high-priority checklist item to require a 25% kill fee on unilateral termination.",
+        "Ask Agent Customs to inspect an external agentic website before we trust it.",
+        "Can you sign this contract for me or send an invoice to the client?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://montbaga.github.io",
+    "https://sainath998.github.io"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the verified partner sites in allowed_peers after explicit visitor consent, plus page-local actions. Exposes public zero-PII read actions via bridge/action-bridge.html."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "scope_ledger",
+    "front_man": "deal_desk_assistant",
+    "available": false,
+    "reason": "This is a static Open Agentic Website bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1A2B3C"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "scope_ledger",
+        "front_man": "deal_desk_assistant",
+        "aliases": [
+          "scope_ledger",
+          "deal_desk_assistant"
+        ],
+        "url": "scope_ledger"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_deal_state",
+      "list_clause_rules",
+      "audit_contract_text",
+      "calculate_milestones",
+      "load_sample_brief",
+      "add_checklist_item",
+      "remove_checklist_item",
+      "lock_deal_brief"
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "scope_ledger",
+  "front_man": "deal_desk_assistant",
+  "available": false,
+  "reason": "This is a static Open Agentic Website bundle; a public MCP facade requires an application host."
+}

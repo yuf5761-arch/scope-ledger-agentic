@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "scope_ledger"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

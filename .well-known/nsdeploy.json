@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "scope_ledger",
+      "front_man": "deal_desk_assistant",
+      "aliases": [
+        "scope_ledger",
+        "deal_desk_assistant"
+      ],
+      "url": "scope_ledger"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

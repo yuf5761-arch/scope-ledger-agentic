@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ScopeLedger — Open Agentic Deal &amp; Clause Desk</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="agent-manifest" href="./agent-manifest.json" />
+  <script type="module" src="./js/app.js"></script>
+  <script type="module" src="./site.js"></script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div>
+        <div class="brand-kicker">Open Agentic Web MVP 0.3 · Peer-Callable Static Site</div>
+        <h1>ScopeLedger</h1>
+        <p>Browser-local freelance contract risk auditing, milestone deposit structuring, and verified peer-agent interoperability.</p>
+      </div>
+      <div class="meta-pills">
+        <span class="badge" id="ver-badge">State v1</span>
+        <span class="badge risk-high" id="risk-score-badge">Risk --/100</span>
+        <span class="badge" id="pii-badge">Local PII Redacted: 0</span>
+      </div>
+    </header>
+
+    <div class="desk-grid">
+      <!-- LEFT COLUMN: BRIEF INPUT + CLAUSE AUDIT FINDINGS -->
+      <div>
+        <section class="panel">
+          <div class="panel-head">
+            <h2>1. Client Brief &amp; Clause Scanner</h2>
+            <button type="button" class="action-btn primary" id="btn-scan">Run Local Audit</button>
+          </div>
+          <div class="sample-row">
+            <button type="button" class="sample-btn active" data-sample-id="saas_mvp_risky">Sample: Risky US SaaS MVP ($4.5k)</button>
+            <button type="button" class="sample-btn" data-sample-id="ai_workflow_balanced">Sample: AI Invoice Pipeline ($2.8k)</button>
+            <button type="button" class="sample-btn" data-sample-id="cn_agent_prototype">Sample: 中文外包协议 (¥20,000)</button>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="title-input">Brief Title</label>
+              <input id="title-input" type="text" />
+            </div>
+            <div class="field">
+              <label for="budget-input">Total Budget</label>
+              <input id="budget-input" type="number" min="1" />
+            </div>
+            <div class="field">
+              <label for="currency-select">Currency</label>
+              <select id="currency-select">
+                <option value="USD">USD</option>
+                <option value="CNY">CNY</option>
+                <option value="EUR">EUR</option>
+                <option value="GBP">GBP</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="weeks-input">Weeks</label>
+              <input id="weeks-input" type="number" min="1" max="52" />
+            </div>
+          </div>
+          <textarea id="contract-input" class="brief-box" aria-label="Contract or client brief text"></textarea>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2>2. Detected Risk Clauses &amp; Counter-Wording</h2>
+          </div>
+          <div id="findings-list"></div>
+        </section>
+      </div>
+
+      <!-- RIGHT COLUMN: MILESTONES + CHECKLIST + LOCKED SNAPSHOTS -->
+      <div>
+        <section class="panel">
+          <div class="panel-head">
+            <h2>3. Risk-Adjusted Milestone Schedule</h2>
+          </div>
+          <div id="milestone-table"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2>4. Negotiation Checklist</h2>
+          </div>
+          <ul class="chk-list" id="checklist-items"></ul>
+          <div class="inline-add">
+            <select id="chk-prio" aria-label="Priority">
+              <option value="high">HIGH</option>
+              <option value="medium" selected>MEDIUM</option>
+              <option value="low">LOW</option>
+            </select>
+            <input id="chk-input" type="text" placeholder="Add counter-clause or negotiation item..." />
+            <button type="button" class="action-btn" id="btn-add-chk">Add</button>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2>5. Immutable Deal Brief Snapshots</h2>
+          </div>
+          <div class="inline-add" style="margin-bottom:8px;">
+            <input id="prepared-by-input" type="text" placeholder="Prepared by (e.g. Independent Studio)" value="Independent Studio" />
+            <button type="button" class="action-btn danger" id="btn-lock-brief">Lock Snapshot</button>
+          </div>
+          <div id="locked-snapshots"></div>
+        </section>
+      </div>
+    </div>
+
+    <!-- OPEN AGENTIC WEB INTEROPERABILITY PANEL -->
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Open Agentic Web Interoperability &amp; Public Discovery</h2>
+        <span class="badge">CORS-Open Public Bridge</span>
+      </div>
+      <div class="peer-grid">
+        <div class="peer-card">
+          <strong>This Site's Published Artifacts</strong><br/>
+          Manifest: <a href="./agent-manifest.json"><code>agent-manifest.json</code></a><br/>
+          Network: <a href="./scope_ledger.network.json"><code>scope_ledger.network.json</code></a><br/>
+          Peer Bridge: <a href="./bridge/action-bridge.html"><code>bridge/action-bridge.html</code></a>
+        </div>
+        <div class="peer-card">
+          <strong>Linked Peer · <a href="https://montbaga.github.io/agent-customs/" target="_blank" rel="noopener">Agent Customs</a></strong><br/>
+          Called after explicit visitor consent to inspect external agentic site URLs for prompt-injection and unsafe credential patterns.
+        </div>
+        <div class="peer-card">
+          <strong>Linked Peer · <a href="https://sainath998.github.io/plainly-agent/" target="_blank" rel="noopener">Plainly</a></strong><br/>
+          Called after explicit visitor consent with locally redacted text only to explain dense financial or legal letters in plain words.
+        </div>
+      </div>
+    </section>
+
+    <!-- EMBEDDED OFFICIAL COGNIZANT OPEN AGENTIC WEB RUNTIME -->
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask ScopeLedger Assistant</h2>
+      <p>Run multi-agent clause audits, calculate milestone splits, update your checklist, lock a confirmed brief snapshot, or consult verified peer agentic websites directly in your browser.</p>
+      <p class="assistant-note">Privacy &amp; limits: ScopeLedger provides structured checklists, not licensed legal advice. Emails, phone numbers, and card-like numbers are redacted locally before tool outputs reach your chosen BYOK LLM provider. Irreversible actions require explicit confirmation.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
